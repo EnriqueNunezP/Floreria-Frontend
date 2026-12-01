@@ -2,6 +2,11 @@ interface Props {
     params: Promise<{ id: string }>;
 }
 
+// Los artículos son fijos, así que se generan de forma estática
+export function generateStaticParams() {
+    return [{ id: "1" }, { id: "2" }];
+}
+
 export default async function BlogDetallePage({ params }: Props) {
     const { id } = await params;
     return (

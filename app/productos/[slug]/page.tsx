@@ -1,35 +1,15 @@
-import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import DetalleProducto from "./DetalleProducto";
 
-interface PageProps {
-    params: Promise<{
-        slug: string;
-    }>;
-}
-
-export default async function Producto({ params }: PageProps) {
-    const { slug } = await params;
-    const url_base = "http://localhost:4000/products/";
-    const url = url_base + slug;
-    
-    const response = await fetch(url, { cache: "no-store" });
-    
-    if (!response.ok) {
-        notFound();
-    }
-
-    const producto = await response.json(); 
-    
-    if (!producto || !producto.id){
-        notFound();
-    }
-
-    return (
-        <div className="p-8 font-sans">
-            <h1 className="text-2xl font-bold mb-2">Detalle del producto</h1>
-            <p className="text-lg">
-                El producto es <br />
-                <span className="font-semibold">{producto.name}</span> -- ${producto.price}
-            </p>
-        </div>
-    );
+/**
+ * Detalle público de un producto (/productos/1).
+ * El componente cliente lee el id con useParams; el Suspense es necesario
+ * porque el id solo se conoce al momento de la petición (cacheComponents).
+ */
+export default function ProductoPage() {
+  return (
+    <Suspense fallback={<p className="p-8 text-center text-zinc-400">Cargando producto...</p>}>
+      <DetalleProducto />
+    </Suspense>
+  );
 }
